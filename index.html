@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro · Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    
+  </head>
+
+  <body>
+    
+    <div id="authPage">
+      <div class="auth-wrapper">
+        <div class="auth-card" id="loginCard">
+          <h1>Welcome Back</h1>
+          <p class="auth-subtitle">Login to <span>FinTrack Pro</span></p>
+          <div class="msg" id="loginMsg"></div>
+          <div class="field">
+            <label>Username</label
+            ><input type="text" id="loginUsername" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label>Password</label
+            ><input
+              type="password"
+              id="loginPassword"
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="auth-btn btn-login" onclick="handleLogin()">
+            Login
+          </button>
+          <p class="footer-text">
+            Don't have an account? <a onclick="showRegister()">Register here</a>
+          </p>
+        </div>
+        <div class="auth-card" id="registerCard" style="display: none">
+          <h1>Create Account</h1>
+          <p class="auth-subtitle">Join <span>FinTrack Pro</span></p>
+          <div class="msg" id="registerMsg"></div>
+          <div class="field">
+            <label>Username</label
+            ><input type="text" id="regUsername" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label>Password</label
+            ><input
+              type="password"
+              id="regPassword"
+              autocomplete="new-password"
+            />
+          </div>
+          <button class="auth-btn btn-register" onclick="handleRegister()">
+            Register
+          </button>
+          <p class="footer-text">
+            Already have an account? <a onclick="showLogin()">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="dashboardPage">
+      <div class="dash-layout">
+        <aside class="sidebar">
+          <div class="sidebar-logo">
+            <div class="logo-icon">
+              <div class="logo-box">F</div>
+              <div class="logo-text">
+                FinTrack Pro<small>Enterprise Finance</small>
+              </div>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <div
+              class="nav-item active"
+              id="nav-dashboard"
+              onclick="showPage('dashboard')"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              Dashboard
+            </div>
+            <div
+              class="nav-item"
+              id="nav-settings"
+              onclick="showPage('settings')"
+            >
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+              Settings
+            </div>
+          </nav>
+          <div class="sidebar-add">
+            <button class="btn-add-tx" onclick="openModal()">
+              + Add Transaction
+            </button>
+          </div>
+        </aside>
+
+        <div class="dash-right">
+          <header class="topbar">
+            <span class="topbar-user" id="dashUsername"></span>
+            <button class="btn-logout" onclick="handleLogout()">
+              ↪ Logout
+            </button>
+          </header>
+          <main class="dash-main">
+            
+            <div id="pageDashboard">
+              <div class="page-title">Financial Overview</div>
+              <div class="page-sub">Real-time tracking application</div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon blue">🏦</div>
+                  <div class="stat-label">Current Balance</div>
+                  <div class="stat-value" id="statBalance">$0.00</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon green">📈</div>
+                  <div class="stat-label">Total Income</div>
+                  <div class="stat-value green" id="statIncome">$0.00</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon red">📉</div>
+                  <div class="stat-label">Total Expense</div>
+                  <div class="stat-value red" id="statExpense">$0.00</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon purple">💳</div>
+                  <div class="stat-label">Total Transactions</div>
+                  <div class="stat-value" id="statCount">0</div>
+                </div>
+              </div>
+
+              <div class="dash-bottom">
+                <div class="chart-card">
+                  <h3>Cash Flow Analysis</h3>
+                  <div class="chart-wrap">
+                    <canvas id="cashChart"></canvas>
+                  </div>
+                </div>
+                <div class="pref-card">
+                  <h3>Preferences</h3>
+                  <div class="pref-row">
+                    <span class="pref-label">Dark Mode</span>
+                    <label class="toggle"
+                      ><input
+                        type="checkbox"
+                        id="darkToggle"
+                        onchange="applyDark(this.checked)" /><span
+                        class="toggle-slider"
+                      ></span
+                    ></label>
+                  </div>
+                  <button class="btn-reset" onclick="resetAllData()">
+                    🗑 Reset All Data
+                  </button>
+                </div>
+              </div>
+
+              <div class="tx-card">
+                <div class="tx-card-head">
+                  <h3>All Transactions</h3>
+                  <div class="tx-filters">
+                    <div class="tx-search">
+                      <span class="tx-search-icon">🔍</span>
+                      <input
+                        type="text"
+                        id="txSearch"
+                        placeholder="Search transactions..."
+                        oninput="renderTable()"
+                      />
+                    </div>
+                    <select
+                      class="tx-filter-select"
+                      id="txFilter"
+                      onchange="renderTable()"
+                    >
+                      <option value="">All Types</option>
+                      <option value="income">Income</option>
+                      <option value="expense">Expense</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="txTableWrap"></div>
+              </div>
+            </div>
+
+            
+            <div id="pageSettings" style="display: none">
+              <div class="page-title">Settings</div>
+              <div class="page-sub">
+                Manage your account profile and app formatting.
+              </div>
+
+              <div class="settings-section">
+                <h3>Profile Details</h3>
+                <div class="settings-grid">
+                  <div class="s-field">
+                    <label>Full Name</label>
+                    <input
+                      type="text"
+                      id="settingsName"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div class="s-field">
+                    <label>Primary Currency</label>
+                    <select id="settingsCurrency">
+                      <option value="$">USD ($)</option>
+                      <option value="€">EUR (€)</option>
+                      <option value="£">GBP (£)</option>
+                      <option value="₹">INR (₹)</option>
+                      <option value="¥">JPY (¥)</option>
+                      <option value="A$">AUD (A$)</option>
+                      <option value="C$">CAD (C$)</option>
+                      <option value="₩">KRW (₩)</option>
+                      <option value="د.إ">AED (د.إ)</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn-save-settings" onclick="saveSettings()">
+                  Save Changes
+                </button>
+                <div class="settings-msg" id="settingsMsg"></div>
+              </div>
+
+              <div class="settings-section">
+                <h3>Preferences</h3>
+                <div class="pref-row" style="max-width: 320px">
+                  <span class="pref-label">Dark Mode</span>
+                  <label class="toggle"
+                    ><input
+                      type="checkbox"
+                      id="darkToggle2"
+                      onchange="applyDark(this.checked)" /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
+
+              <div class="danger-zone">
+                <h3>⚠️ Danger Zone</h3>
+                <p>
+                  This will permanently delete all your transaction data. This
+                  action cannot be undone.
+                </p>
+                <button
+                  class="btn-reset"
+                  style="max-width: 220px"
+                  onclick="resetAllData()"
+                >
+                  🗑 Reset All Data
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="modal-overlay" id="txModal" onclick="modalBgClick(event)">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modalTitle">Add Transaction</h2>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-msg" id="modalMsg"></div>
+        <input type="hidden" id="editIndex" value="-1" />
+        <div class="m-field">
+          <label>Type</label>
+          <select id="txType">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label>Description</label>
+          <input
+            type="text"
+            id="txDesc"
+            placeholder="e.g. Amazon, Salary, Coffee"
+          />
+        </div>
+        <div class="m-row">
+          <div class="m-field">
+            <label>Amount</label
+            ><input
+              type="number"
+              id="txAmount"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+            />
+          </div>
+          <div class="m-field">
+            <label>Date</label><input type="date" id="txDate" />
+          </div>
+        </div>
+        <div class="m-field">
+          <label>Category</label>
+          <select id="txCategory">
+            <option value="">Select a category</option>
+            <option>Food &amp; Dining</option>
+            <option>Shopping</option>
+            <option>Recharge &amp; Bills</option>
+            <option>Petrol &amp; Auto</option>
+            <option>Utilities</option>
+            <option>Salary</option>
+            <option>Entertainment</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-save" onclick="saveTx()">Save Transaction</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
